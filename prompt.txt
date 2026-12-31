@@ -1,0 +1,28 @@
+Write a PowerShell 7 script called get-intunedata.ps1 that lists Microsoft
+Intune managed devices.
+
+Sign-in:
+- Use the Microsoft.Graph.Authentication module, app-only, with a certificate
+  from the Windows certificate store.
+- Take TenantId, ClientId and CertThumbprint as mandatory parameters.
+- Do not use a client secret and do not write any token to the screen or a file.
+
+Data:
+- Read /v1.0/deviceManagement/managedDevices and follow @odata.nextLink until
+  all pages are read.
+- Request only the fields you need with $select.
+- Return one object per device with: DeviceName, Manufacturer, Model, OS,
+  OSVersion, SecurityPatchLevel, ManagedBy, Ownership, Compliance,
+  PrimaryUser, LastCheckIn, EnrolledDate.
+- Convert dates to local time. Return an empty value for dates in year 0001.
+
+Parameter:
+- Platform: All (default), Windows, Apple, Android, Mac, Linux.
+
+Rules:
+- Read-only: GET requests only.
+- The only Graph permission available is DeviceManagementManagedDevices.Read.All.
+- Return objects, not formatted text, so I can filter and export them.
+- Stop with a clear error if sign-in or a request fails.
+
+Explain how the script works. Do not run it until I have reviewed it.
